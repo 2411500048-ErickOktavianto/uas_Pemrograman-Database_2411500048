@@ -9,29 +9,29 @@
                 </a>
                 <div class="sb-sidenav-menu-heading">Manajemen</div>
                 <!-- menu buku start -->
-                <a class="nav-link <?php echo ($page == "daftar_buku" || $page == "tambah_buku" || $page == "ubah_buku")? "active" : "collapsed"?>" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayouts" aria-expanded="false" aria-controls="collapseLayouts">
+                <a class="nav-link <?php echo ($page == "daftar_baju" || $page == "tambah_baju" || $page == "ubah_baju")? "active" : "collapsed"?>" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayouts" aria-expanded="false" aria-controls="collapseLayouts">
                     <div class="sb-nav-link-icon"><i class="fas fa-book-open"></i></div>
-                    Data Buku
+                    Data Baju
                     <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
                 </a>
-                <div class="collapse <?php echo ($page == "daftar_buku" || $page == "tambah_buku" || $page == "ubah_buku")? "show" : ""?>" id="collapseLayouts" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
+                <div class="collapse <?php echo ($page == "daftar_baju" || $page == "tambah_baju" || $page == "ubah_baju")? "show" : ""?>" id="collapseLayouts" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
                     <nav class="sb-sidenav-menu-nested nav">
-                        <a class="nav-link <?php echo ($page == "daftar_buku")? 'active' : '';  ?>" href="index.php?hal=daftar_buku">Daftar Buku</a>
-                        <a class="nav-link <?php echo ($page == "tambah_buku")? 'active' : '';  ?>" href="index.php?hal=tambah_buku">Tambah Buku</a>
+                        <a class="nav-link <?php echo ($page == "daftar_baju")? 'active' : '';  ?>" href="index.php?hal=daftar_baju">Daftar Baju</a>
+                        <a class="nav-link <?php echo ($page == "tambah_baju")? 'active' : '';  ?>" href="index.php?hal=tambah_baju">Tambah Baju</a>
                     </nav>
                 </div>
                 <!-- menu buku end -->
                 
                 <!-- menu kategori start -->
-                <a class="nav-link <?php echo ($page == "daftar_kategori" || $page == "tambah_kategori" || $page == "ubah_kategori")? "active" : "collapsed"?>" href="#" data-bs-toggle="collapse" data-bs-target="#collapsePages" aria-expanded="false" aria-controls="collapsePages">
+                <a class="nav-link <?php echo ($page == "daftar_kBaju" || $page == "tambah_kBaju.php" || $page == "ubah_kBaju")? "active" : "collapsed"?>" href="#" data-bs-toggle="collapse" data-bs-target="#collapsePages" aria-expanded="false" aria-controls="collapsePages">
                     <div class="sb-nav-link-icon"><i class="fas fa-folder-open"></i></div>
-                    Kategori
+                    Kategori Baju
                     <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
                 </a>
-                <div class="collapse <?php echo ($page == "daftar_kategori" || $page == "tambah_kategori" || $page == "ubah_kategori")? "show" : ""?>" id="collapsePages" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
+                <div class="collapse <?php echo ($page == "daftar_kBaju" || $page == "tambah_kBaju" || $page == "ubah_kBaju")? "show" : ""?>" id="collapsePages" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
                     <nav class="sb-sidenav-menu-nested nav">
-                        <a class="nav-link <?php echo ($page == "daftar_kategori")? 'active' : '';  ?>" href="index.php?hal=daftar_kategori">Daftar Kategori</a>
-                        <a class="nav-link <?php echo ($page == "tambah_kategori")? 'active' : '';  ?>" href="index.php?hal=tambah_kategori">Tambah Kategori</a>
+                        <a class="nav-link <?php echo ($page == "daftar_kBaju")? 'active' : '';  ?>" href="index.php?hal=daftar_kBaju">Daftar Kategori Baju</a>
+                        <a class="nav-link <?php echo ($page == "tambah_kBaju")? 'active' : '';  ?>" href="index.php?hal=tambah_kBaju">Tambah Kategori  Baju</a>
                     </nav>
                 </div>
                 <!-- menu kategori end -->

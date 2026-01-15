@@ -6,7 +6,7 @@ if(!defined('MY_APP')) {
 
 if (isset($_GET['id']) && !empty($_GET['id'])) {
     $id_kategori = $_GET['id'];
-    $sql = "SELECT * FROM kategori WHERE id_kategori = ?";
+    $sql = "SELECT * FROM kategori2 WHERE id_kategori = ?";
     if($stmt = $mysqli->prepare($sql)){
         $stmt->bind_param("i", $id_kategori);
         if($stmt->execute()){
@@ -28,12 +28,12 @@ if (isset($_GET['id']) && !empty($_GET['id'])) {
 if($_SERVER['REQUEST_METHOD'] == 'POST'){
     $nama_kategori = $_POST['nama_kategori']; 
 
-    $sql = "UPDATE kategori SET nama_kategori = ? WHERE id_kategori = ?";
+    $sql = "UPDATE kategori2 SET nama_kategori = ? WHERE id_kategori = ?";
     if($stmt = $mysqli->prepare($sql)){
         $stmt->bind_param("si", $nama_kategori, $id_kategori);
         if($stmt->execute()){
             $pesan = "Data Kategori Berhasil Di Ubah";
-            $result_kategori = $mysqli->query("SELECT * FROM kategori WHERE id_kategori = $id_kategori");
+            $result_kategori = $mysqli->query("SELECT * FROM kategori2 WHERE id_kategori = $id_kategori");
             $kategori = $result_kategori->fetch_assoc();
             
         }else {
@@ -50,9 +50,9 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
 ?>
 
 <div class="container-fluid px-4">
-    <h1 class="mt-4">Kategori</h1>
+    <h1 class="mt-4">Kategori Baju</h1>
     <ol class="breadcrumb mb-4">
-        <li class="breadcrumb-item active">Ubah Kategori</li>
+        <li class="breadcrumb-item active">Ubah Kategori Baju</li>
     </ol>
     <?php if(!empty($pesan)) : ?>
     <div class="alert alert-success" role="alert">
@@ -71,11 +71,11 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
             <form method="POST">
                 <div class="mb-3">
                     <label for="nama_kategori" class="form-label">Ubah Kategori</label>
-                    <input type="text" class="form-control" id="nama_kategori" name="nama_kategori" value="<?php echo $kategori['nama_kategori'] ?>" placeholder="Kategori Buku" required>
+                    <input type="text" class="form-control" id="nama_kategori" name="nama_kategori" value="<?php echo $kategori['nama_kategori'] ?>" placeholder="Kategori Baju" required>
                 </div>
                 <div class="mb-3">
                     <button type="submit" class="btn btn-primary">Simpan</button>
-                    <a href="index.php?hal=daftar_kategori" class="btn btn-danger">Kembali</a>
+                    <a href="index.php?hal=daftar_kBaju" class="btn btn-danger">Kembali</a>
                 </div>
             </form>
         </div>

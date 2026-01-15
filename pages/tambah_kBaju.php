@@ -7,7 +7,7 @@ if(!defined('MY_APP')) {
 if($_SERVER['REQUEST_METHOD'] == 'POST'){
     $nama_kategori = $_POST['nama_kategori']; 
 
-    $sql = "INSERT INTO kategori (nama_kategori) VALUES (?)";
+    $sql = "INSERT INTO kategori2 (nama_kategori) VALUES (?)";
     if($stmt = $mysqli->prepare($sql)){
         $stmt->bind_param("s", $nama_kategori);
         if($stmt->execute()){
@@ -44,11 +44,11 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
             <form method="POST">
                 <div class="mb-3">
                     <label for="nama_kategori" class="form-label">Nama Kategori</label>
-                    <input type="text" class="form-control" id="nama_kategori" name="nama_kategori" placeholder="Kategori Buku" required>
+                    <input type="text" class="form-control" id="nama_kategori" name="nama_kategori" placeholder="Kategori Baju" required>
                 </div>
                 <div class="mb-3">
                     <button type="submit" class="btn btn-primary">Simpan</button>
-                    <a href="index.php?hal=daftar_kategori" class="btn btn-danger">Kembali</a>
+                    <a href="index.php?hal=daftar_kBaju" class="btn btn-danger">Kembali</a>
                 </div>
             </form>
         </div>

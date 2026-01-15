@@ -6,15 +6,13 @@ if(!defined('MY_APP')) {
 
 
 if($_SERVER['REQUEST_METHOD'] == 'POST'){
-    $judul = $_POST['judul']; 
-    $penulis = $_POST['penulis']; 
-    $penerbit = $_POST['penerbit']; 
-    $tahun_terbit = $_POST['tahun_terbit']; 
+    $merek = $_POST['merek']; 
+    $ukuran = $_POST['ukuran']; 
     $stok = $_POST['stok']; 
     // Cover Section
     $cover_name = null;
     if(!empty($_FILES['cover']['name'])){
-        $target_dir = "uploads/buku/";
+        $target_dir = "uploads/baju/";
         $file_name = time() . "_" . basename($_FILES['cover']['name']); // add name biar tidak bentrok
         $target_file = $target_dir . $file_name;
 
@@ -25,23 +23,23 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
     }
 
     // database upload 
-    $sql = "INSERT INTO buku (judul, penulis, penerbit, tahun_terbit, stok, cover_buku) VALUES (?, ?, ?, ?, ?, ?)";
+    $sql = "INSERT INTO baju (merek, ukuran, stok, cover_baju) VALUES (?, ?, ?, ?)";
 
     if($stmt = $mysqli->prepare($sql)){
-        $stmt->bind_param("sssiis", $judul, $penulis, $penerbit, $tahun_terbit, $stok, $cover_name);
+        $stmt->bind_param("ssis", $merek, $ukuran, $stok, $cover_name);
 
         if($stmt->execute()){
-            $id_buku = $stmt->insert_id;
+            $id_baju = $stmt->insert_id;
             // proses kategori
             if(!empty($_POST['kategori'])){
                 foreach($_POST['kategori'] as $id_kategori){
-                    $mysqli->query("INSERT INTO buku_kategori (id_buku, id_kategori) VALUES ($id_buku, $id_kategori)");
+                    $mysqli->query("INSERT INTO kategori_baju (id_baju, id_kategori) VALUES ($id_baju, $id_kategori)");
                 }
             }
 
-            $pesan = "Buku Berhasil Ditambahkan";
+            $pesan = "Baju Berhasil Ditambahkan";
         } else {
-            $pesan_error = "Buku Gagal Ditambahkan";
+            $pesan_error = "Baju Gagal Ditambahkan";
         }
         $stmt->close();
     }
@@ -52,7 +50,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
 <div class="container-fluid px-4">
     <h1 class="mt-4">Buku</h1>
     <ol class="breadcrumb mb-4">
-        <li class="breadcrumb-item active">Tambah Buku</li>
+        <li class="breadcrumb-item active">Tambah Baju</li>
     </ol>
     <?php if(!empty($pesan)) : ?>
     <div class="alert alert-success" role="alert">
@@ -70,16 +68,16 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
         <div class="card-body">
             <form method="POST" enctype="multipart/form-data">
         <div class="mb-3">
-          <label for="judul" class="form-label">Judul Buku</label>
-          <input type="text" class="form-control" id="judul" name="judul" placeholder="Judul buku" required>
+          <label for="merek" class="form-label">Merek Baju</label>
+          <input type="text" class="form-control" id="merek" name="merek" placeholder="Merek baju" required>
         </div>
 
         <!-- Katergori Section -->
         <div class="mb-3">
-            <label for="kategori" class="form-label">Pilih Kategori Buku</label><br>
+            <label for="kategori" class="form-label">Pilih Kategori Baju</label><br>
             <?php
 
-                $sql_kategori = "SELECT * FROM kategori ORDER BY nama_kategori ASC";
+                $sql_kategori = "SELECT * FROM kategori2 ORDER BY nama_kategori ASC";
                 $result_kategori = $mysqli->query($sql_kategori);
 
             ?>
@@ -94,20 +92,18 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
         </div>
         <!-- End OF Kategori -->
         <div class="mb-3">
-          <label for="penulis" class="form-label">Penulis Buku</label>
-          <input type="text" class="form-control" id="penulis" name="penulis" placeholder="Penulis buku" required>
+          <label for="ukuran" class="form-label">Ukuran Baju</label>
+          <select class="form-control" id="ukuran" name="ukuran" required>
+            <option value="">Pilih Ukuran</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+          </select>
         </div>
         <div class="mb-3">
-          <label for="penerbit" class="form-label">Penerbit Buku</label>
-          <input type="text" class="form-control" id="penerbit" name="penerbit" placeholder="Penerbit buku" required>
-        </div>
-          <div class="col mb-3">
-            <label for="tahun_terbit" class="form-label">Tahun Terbit Buku</label>
-            <input type="number" class="form-control" id="tahun_terbit" name="tahun_terbit" placeholder="Tahun terbit buku" required>
-        </div>
-        <div class="col mb-3">
-            <label for="stok" class="form-label">Stok Buku</label>
-            <input type="number" class="form-control" id="stok" name="stok" placeholder="Stok buku" required>
+          <label for="stok" class="form-label">Stok</label>
+          <input type="text" class="form-control" id="stok" name="stok" placeholder="Stok baju" required>
         </div>
         <div class="col mb-4">
             <label for="cover" class="form-label">Upload Cover</label>
@@ -115,7 +111,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
         </div>
         <div class="mb-3">
             <button type="submit" class="btn btn-primary">Simpan</button>
-            <a href="index.php?hal=daftar_buku" class="btn btn-danger">Kembali</a>
+            <a href="index.php?hal=daftar_baju" class="btn btn-danger">Kembali</a>
         </div>
             </form>
         </div>

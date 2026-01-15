@@ -4,7 +4,7 @@
 $db_host = 'localhost';
 $db_user = 'root';
 $db_pass = '';
-$db_name = 'db_perpustakaan';
+$db_name = 'db_baju';
 
 $mysqli = new mysqli ($db_host, $db_user, $db_pass, $db_name);
 

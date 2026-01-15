@@ -4,7 +4,7 @@ if(!defined('MY_APP')) {
     die('Akses langsung tidak diperbolehkan!');
 }
 
-$sql = "SELECT * FROM kategori ORDER BY id_kategori ASC";
+$sql = "SELECT * FROM kategori2 ORDER BY id_kategori ASC";
 $result = $mysqli->query($sql);
 if(!$result){
     die("Querry Error: ". $mysqli->error);
@@ -12,7 +12,7 @@ if(!$result){
 ?>
 
 <div class="container-fluid px-4">
-    <h1 class="mt-4">Kategori</h1>
+    <h1 class="mt-4">Kategori Baju</h1>
     <ol class="breadcrumb mb-4">
         <li class="breadcrumb-item active">Daftar Kategori</li>
     </ol>
@@ -34,7 +34,7 @@ if(!$result){
                             <tr>
                             <td><?php echo $no ?></td>
                             <td><?php echo $row['nama_kategori'] ?></td>
-                            <td><a href="index.php?hal=ubah_kategori&id=<?php echo urlencode($row['id_kategori']); ?>" class="btn btn-warning btn-sm">ubah</a>
+                            <td><a href="index.php?hal=ubah_kBaju&id=<?php echo urlencode($row['id_kategori']); ?>" class="btn btn-warning btn-sm">ubah</a>
                             </tr>
                         <?php $no++ ?>
                     <?php endwhile ?>
